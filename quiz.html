@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bahasa Inggris: Simple Past & Recount Text</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(147, 51, 234, 0.2), 0 2px 4px -1px rgba(147, 51, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-purple-50 min-h-screen flex items-center justify-center p-4 text-gray-800">
+
+    <div id="app" class="w-full max-w-3xl bg-white rounded-3xl shadow-xl overflow-hidden border border-purple-100">
+        <!-- Konten akan dirender di sini oleh JavaScript -->
+    </div>
+
+    <script>
+        const quizData = [
+            // --- 10 SOAL SIMPLE PAST TENSE ---
+            {
+                category: "Simple Past Tense",
+                question: "She ___ (visit) her grandmother yesterday.",
+                options: ["visit", "visits", "visited", "visiting"],
+                correct: 2,
+                explanation: "Untuk kalimat positif di Simple Past, kita menggunakan Verb 2. Bentuk Verb 2 dari 'visit' (regular verb) adalah 'visited'."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "Which of the following is a time expression for Simple Past?",
+                options: ["tomorrow", "last night", "now", "next week"],
+                correct: 1,
+                explanation: "Berdasarkan materi, 'last night' adalah keterangan waktu (time expression) yang menunjuk ke masa lalu."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "They ___ (not/visit) the museum last week.",
+                options: ["do not visit", "did not visited", "did not visit", "are not visiting"],
+                correct: 2,
+                explanation: "Struktur kalimat negatif Simple Past adalah: Subject + did not + V1."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "___ you ___ (see) the film last night?",
+                options: ["Do / see", "Did / saw", "Are / seeing", "Did / see"],
+                correct: 3,
+                explanation: "Struktur kalimat tanya Simple Past adalah: Did + Subject + V1."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "What is the Verb 2 form of the irregular verb 'go'?",
+                options: ["goed", "went", "gone", "going"],
+                correct: 1,
+                explanation: "Berdasarkan tabel irregular verb di materi, Verb 2 dari 'go' adalah 'went'."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "Which one of these is a REGULAR verb?",
+                options: ["play", "eat", "have", "go"],
+                correct: 0,
+                explanation: "Regular verb ditambahkan -ed di akhir kata (play -> played). Eat, have, dan go adalah irregular verbs."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "I ___ (eat) a lot of cake when I was a child.",
+                options: ["ate", "eated", "eat", "eaten"],
+                correct: 0,
+                explanation: "'Eat' adalah irregular verb. Bentuk keduanya (Verb 2) adalah 'ate'."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "He ___ (have) a red bicycle in 2000.",
+                options: ["has", "have", "had", "haved"],
+                correct: 2,
+                explanation: "Verb 2 dari 'have' adalah 'had'."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "What is the correct structure for a positive Simple Past sentence?",
+                options: ["Subject + V1 + Object", "Subject + did + V1", "Subject + V2 + Object", "Subject + was/were + V2"],
+                correct: 2,
+                explanation: "Struktur kalimat positif Simple Past adalah Subject + Verb 2 + Object."
+            },
+            {
+                category: "Simple Past Tense",
+                question: "We ___ (work) very hard two days ago.",
+                options: ["worked", "working", "works", "work"],
+                correct: 0,
+                explanation: "'Work' adalah regular verb. Bentuk masa lampaunya ditambahkan -ed menjadi 'worked'."
+            },
+
+            // --- 10 SOAL RECOUNT TEXT ---
+            {
+                category: "Recount Text",
+                question: "What is the main purpose of a Recount Text?",
+                options: ["To argue about an issue", "To retell events that happened in the past", "To describe a place in detail", "To give steps on how to make something"],
+                correct: 1,
+                explanation: "Tujuan Recount Text adalah menceritakan kembali kejadian atau pengalaman yang terjadi di masa lalu (retell past events)."
+            },
+            {
+                category: "Recount Text",
+                question: "Recount texts are usually written in...",
+                options: ["Reverse order", "Random order", "Chronological order", "Alphabetical order"],
+                correct: 2,
+                explanation: "Kejadian dalam Recount Text diceritakan secara berurutan sesuai waktu kejadiannya (chronological order)."
+            },
+            {
+                category: "Recount Text",
+                question: "Which tense is mostly used in Recount Texts?",
+                options: ["Simple Present Tense", "Future Tense", "Present Continuous Tense", "Simple Past Tense"],
+                correct: 3,
+                explanation: "Karena menceritakan kejadian di masa lampau, Recount Text selalu menggunakan Simple Past Tense."
+            },
+            {
+                category: "Recount Text",
+                question: "A recount text that focuses on the writer's own real-life experience is called...",
+                options: ["Historical Story", "Fairy Tale", "Personal Experience", "News Item"],
+                correct: 2,
+                explanation: "Personal Experience menceritakan pengalaman pribadi si penulis itu sendiri."
+            },
+            {
+                category: "Recount Text",
+                question: "A text telling about Indonesia declaring its independence in 1945 is an example of...",
+                options: ["Personal Experience", "Historical Story", "Fictional Story", "Descriptive Text"],
+                correct: 1,
+                explanation: "Kejadian penting di masa lalu yang melibatkan sejarah (seperti Kemerdekaan RI) adalah contoh Historical Story Recount."
+            },
+            {
+                category: "Recount Text",
+                question: "Which of the following is NOT a feature of a Historical Story recount?",
+                options: ["Focuses on people, places, or events from the past", "Often explains how the event happened", "Tells about important events in history", "Focuses only on the writer's personal holiday feelings"],
+                correct: 3,
+                explanation: "Fokus pada perasaan liburan pribadi penulis adalah ciri Personal Experience, bukan Historical Story."
+            },
+            {
+                category: "Recount Text",
+                question: "Words like 'First', 'Then', and 'Finally' in a recount text are used to show...",
+                options: ["Chronological order", "Causes and effects", "Opposite ideas", "Places"],
+                correct: 0,
+                explanation: "Kata hubung tersebut digunakan untuk menyusun urutan waktu (chronological order) dari sebuah kejadian."
+            },
+            {
+                category: "Recount Text",
+                question: "Read this sentence: 'Last weekend, I went to the beach with my family.' Where would you usually find this sentence?",
+                options: ["Procedure Text", "Historical Story Recount", "Personal Experience Recount", "Report Text"],
+                correct: 2,
+                explanation: "Kalimat ini menceritakan pengalaman liburan penulis, sehingga termasuk Personal Experience."
+            },
+            {
+                category: "Recount Text",
+                question: "What do Personal Experience and Historical Story Recounts have in common?",
+                options: ["Both are about the writer's family", "Both use past tense and chronological order", "Both describe how to cook something", "Both are about imaginary dragons"],
+                correct: 1,
+                explanation: "Keduanya sama-sama jenis Recount Text, yang berarti keduanya menggunakan Past Tense dan urutan kronologis."
+            },
+            {
+                category: "Recount Text",
+                question: "Which of the following is the best example sentence for a Historical Recount?",
+                options: ["I felt very happy after eating ice cream.", "On August 17th, the Proclamation was read.", "First, boil the water.", "The cat is sleeping on the sofa."],
+                correct: 1,
+                explanation: "Kalimat tersebut menceritakan fakta sejarah di masa lalu, yang merupakan ciri Historical Recount."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        const appDiv = document.getElementById('app');
+
+        function renderStartScreen() {
+            appDiv.innerHTML = `
+                <div class="p-10 text-center fade-in">
+                    <div class="w-24 h-24 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">Kuis Bahasa Inggris</h1>
+                    <p class="text-purple-600 font-semibold mb-2">Simple Past Tense & Recount Text</p>
+                    <p class="text-gray-500 mb-8 max-w-md mx-auto">Uji pemahamanmu tentang materi Simple Past Tense dan Recount Text dengan 20 pertanyaan pilihan ganda.</p>
+                    <button onclick="startQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all hover:-translate-y-1">
+                        Mulai Kuis Sekarang
+                    </button>
+                </div>
+            `;
+        }
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            selectedAnswer = null;
+            const question = quizData[currentQuestionIndex];
+            const progress = ((currentQuestionIndex) / quizData.length) * 100;
+
+            let optionsHtml = '';
+            question.options.forEach((opt, index) => {
+                optionsHtml += `
+                    <button id="option-${index}" onclick="selectOption(${index})" class="option-btn w-full text-left p-4 border-2 border-gray-100 rounded-xl hover:border-purple-300 hover:bg-purple-50 font-medium text-gray-700 relative">
+                        <span class="inline-block w-8 h-8 bg-gray-100 text-gray-600 text-center leading-8 rounded-lg mr-3 font-bold">${String.fromCharCode(65 + index)}</span>
+                        ${opt}
+                    </button>
+                `;
+            });
+
+            appDiv.innerHTML = `
+                <div class="bg-purple-50 p-4 border-b border-purple-100 flex justify-between items-center">
+                    <span class="text-sm font-bold text-purple-600 bg-purple-200 px-3 py-1 rounded-full uppercase tracking-wider">${question.category}</span>
+                    <span class="text-sm font-semibold text-gray-500">Soal ${currentQuestionIndex + 1} dari ${quizData.length}</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full bg-gray-100 h-1.5">
+                    <div class="bg-purple-500 h-1.5 transition-all duration-300 ease-out" style="width: ${progress}%"></div>
+                </div>
+                
+                <div class="p-6 md:p-8 fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 leading-snug">${question.question}</h2>
+                    
+                    <div class="space-y-3" id="options-container">
+                        ${optionsHtml}
+                    </div>
+
+                    <div id="feedback-container" class="mt-6 hidden">
+                        <!-- Feedback text will appear here -->
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all">
+                            ${currentQuestionIndex === quizData.length - 1 ? 'Lihat Hasil' : 'Selanjutnya'} &rarr;
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(selectedIndex) {
+            if (selectedAnswer !== null) return; // Prevent multiple selections
+            selectedAnswer = selectedIndex;
+            
+            const question = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) score++;
+
+            // Update UI for options
+            const optionsContainer = document.getElementById('options-container');
+            const buttons = optionsContainer.querySelectorAll('button');
+            
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-purple-300', 'hover:bg-purple-50');
+                
+                const labelSpan = btn.querySelector('span');
+                
+                if (idx === question.correct) {
+                    btn.classList.add('border-green-500', 'bg-green-50');
+                    labelSpan.classList.add('bg-green-500', 'text-white');
+                    labelSpan.classList.remove('bg-gray-100', 'text-gray-600');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('border-red-500', 'bg-red-50');
+                    labelSpan.classList.add('bg-red-500', 'text-white');
+                    labelSpan.classList.remove('bg-gray-100', 'text-gray-600');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Show Feedback
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.classList.remove('hidden');
+            feedbackContainer.classList.add('fade-in');
+            
+            const feedbackColor = isCorrect ? 'text-green-700 bg-green-100 border-green-200' : 'text-red-700 bg-red-100 border-red-200';
+            const feedbackIcon = isCorrect 
+                ? `<svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                : `<svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            const feedbackTitle = isCorrect ? 'Benar!' : 'Kurang Tepat!';
+
+            feedbackContainer.innerHTML = `
+                <div class="p-4 rounded-xl border ${feedbackColor}">
+                    <div class="flex items-center font-bold mb-1">
+                        ${feedbackIcon} ${feedbackTitle}
+                    </div>
+                    <p class="text-sm opacity-90 ml-8">${question.explanation}</p>
+                </div>
+            `;
+
+            // Show Next Button
+            document.getElementById('next-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('fade-in');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                renderResultScreen();
+            }
+        }
+
+        function renderResultScreen() {
+            const percentage = Math.round((score / quizData.length) * 100);
+            let message = '';
+            let emoji = '';
+            
+            if (percentage === 100) {
+                message = "Sempurna! Kamu sangat menguasai materi ini.";
+                emoji = "🏆";
+            } else if (percentage >= 80) {
+                message = "Luar biasa! Pemahamanmu sangat baik.";
+                emoji = "🌟";
+            } else if (percentage >= 60) {
+                message = "Kerja bagus! Tapi masih bisa ditingkatkan lagi.";
+                emoji = "👍";
+            } else {
+                message = "Jangan menyerah! Coba baca kembali materinya dan ulangi kuisnya.";
+                emoji = "📚";
+            }
+
+            appDiv.innerHTML = `
+                <div class="p-10 text-center fade-in">
+                    <div class="text-6xl mb-4">${emoji}</div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Kuis Selesai!</h2>
+                    <p class="text-gray-500 mb-8">${message}</p>
+                    
+                    <div class="bg-purple-50 rounded-2xl p-6 mb-8 border border-purple-100 inline-block w-full max-w-sm">
+                        <p class="text-sm font-semibold text-purple-500 uppercase tracking-widest mb-1">Skor Akhir</p>
+                        <div class="text-6xl font-black text-purple-700 mb-2">${percentage}<span class="text-3xl">%</span></div>
+                        <p class="text-gray-600 font-medium">Benar <span class="text-green-600 font-bold">${score}</span> dari ${quizData.length} Soal</p>
+                    </div>
+
+                    <div>
+                        <button onclick="startQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all hover:-translate-y-1 w-full sm:w-auto">
+                            <svg class="w-5 h-5 inline-block mr-2 -mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            Coba Lagi
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize App
+        renderStartScreen();
+    </script>
+</body>
+</html>

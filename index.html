@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Pintar STS - Bahasa Inggris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        purple: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .correct-answer { border-color: #22c55e !important; background-color: #f0fdf4 !important; }
+        .wrong-answer { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+        /* Custom scrollbar for tables */
+        .table-scroll::-webkit-scrollbar { height: 6px; }
+        .table-scroll::-webkit-scrollbar-thumb { background: #d8b4fe; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-purple-50 text-gray-800 antialiased relative">
+
+    <!-- Navigation (Refined & Clean) -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-purple-100 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 md:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-purple-600 p-2 rounded-lg text-white">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-xl text-purple-900 tracking-tight">STS English</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#bab1" class="text-gray-600 hover:text-purple-600 font-medium transition-colors">Bab 1: Recount</a>
+                    <a href="#bab2" class="text-gray-600 hover:text-purple-600 font-medium transition-colors">Bab 2: Simple Past</a>
+                    <a href="quiz.html" class="bg-purple-100 text-purple-700 px-5 py-2 rounded-full hover:bg-purple-200 font-semibold transition-colors">Latihan Soal</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-purple-600 p-2 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-purple-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#bab1" class="block py-3 px-4 text-base font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700 rounded-lg">Bab 1: Recount Text</a>
+                <a href="#bab2" class="block py-3 px-4 text-base font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700 rounded-lg">Bab 2: Simple Past Tense</a>
+                <a href="quiz.html" class="block py-3 px-4 text-base font-bold text-purple-700 bg-purple-50 rounded-lg mt-2">Latihan Soal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header class="bg-gradient-to-br from-purple-900 via-purple-700 to-purple-600 text-white py-20 relative overflow-hidden">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-purple-400 opacity-20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-purple-800/50 text-purple-200 text-sm font-semibold mb-6 border border-purple-500/30">Materi Kelas Menengah</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Masterclass STS <br/> <span class="text-purple-200">Bahasa Inggris</span></h1>
+            <p class="text-lg md:text-xl text-purple-100 mb-10 max-w-2xl mx-auto font-light">Pahami konsep Recount Text dan Simple Past Tense dengan mudah, detail, dan menyenangkan untuk persiapan ujianmu.</p>
+            <a href="#bab1" class="inline-flex items-center gap-2 bg-white text-purple-800 font-bold py-3 px-8 rounded-full hover:bg-gray-50 hover:scale-105 transition-all shadow-xl">
+                Mulai Belajar <i data-lucide="arrow-down" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-16 space-y-28">
+
+        <!-- BAB 1: RECOUNT TEXT -->
+        <section id="bab1" class="scroll-mt-32">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-purple-200 text-purple-800 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl shadow-inner">01</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-purple-900">Mengenal Recount Text</h2>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-purple-100 mb-10">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-purple-800 mb-4">Apa itu Recount Text?</h3>
+                        <p class="text-gray-600 leading-relaxed mb-4 text-lg">
+                            <strong>Recount Text</strong> adalah teks yang menceritakan kembali peristiwa atau kejadian yang <strong>sudah terjadi di masa lalu</strong>. 
+                        </p>
+                        <p class="text-gray-600 leading-relaxed text-lg">
+                            Tujuannya adalah untuk memberikan informasi <em>(inform)</em> atau menghibur pembaca <em>(entertain)</em>. Ceritanya selalu ditulis secara urut atau <strong>chronological order</strong>.
+                        </p>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-2xl border-l-4 border-purple-500 shadow-inner">
+                        <h4 class="font-bold text-purple-900 mb-4 text-lg flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5 text-purple-600"></i> Generic Structure
+                        </h4>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex gap-3">
+                                <span class="bg-purple-200 text-purple-800 font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">1</span>
+                                <div><strong class="text-purple-800 block">Orientation</strong> Pengenalan tokoh, tempat, dan waktu. <em>(Siapa, di mana, kapan?)</em></div>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="bg-purple-200 text-purple-800 font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">2</span>
+                                <div><strong class="text-purple-800 block">Events</strong> Rangkaian kejadian yang diceritakan secara berurutan.</div>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="bg-purple-200 text-purple-800 font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">3</span>
+                                <div><strong class="text-purple-800 block">Reorientation</strong> Kesimpulan atau perasaan penulis di akhir cerita.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-purple-800 mb-6 pl-2">2 Jenis Recount Text</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Personal -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border-t-4 border-t-pink-500 border-x border-b border-gray-100 hover:shadow-md transition">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="bg-pink-100 p-3 rounded-xl text-pink-600"><i data-lucide="user" class="w-6 h-6"></i></div>
+                        <h4 class="text-2xl font-bold text-gray-800">Personal Experience</h4>
+                    </div>
+                    <p class="text-gray-600 mb-6">Menceritakan pengalaman pribadi penulis. Biasanya liburan, pengalaman memalukan, atau kejadian seru.</p>
+                    <div class="bg-gray-50 p-5 rounded-xl text-sm italic text-gray-600 border border-gray-200 relative">
+                        <i data-lucide="quote" class="absolute top-2 right-2 w-8 h-8 text-gray-200"></i>
+                        "Last weekend, I went to the beach with my family. First, we prepared food. Then we swam. Finally, we went home."
+                    </div>
+                </div>
+
+                <!-- Historical -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border-t-4 border-t-amber-500 border-x border-b border-gray-100 hover:shadow-md transition">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="bg-amber-100 p-3 rounded-xl text-amber-600"><i data-lucide="landmark" class="w-6 h-6"></i></div>
+                        <h4 class="text-2xl font-bold text-gray-800">Historical Story</h4>
+                    </div>
+                    <p class="text-gray-600 mb-6">Menceritakan peristiwa sejarah penting di masa lalu yang melibatkan tokoh, tempat, atau kejadian nyata.</p>
+                    <div class="bg-gray-50 p-5 rounded-xl text-sm italic text-gray-600 border border-gray-200 relative">
+                        <i data-lucide="quote" class="absolute top-2 right-2 w-8 h-8 text-gray-200"></i>
+                        "In 1945, Indonesia declared its independence. Leaders prepared plans for freedom. On August 17th, the Proclamation was read."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- BAB 2: SIMPLE PAST TENSE -->
+        <section id="bab2" class="scroll-mt-32">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-purple-200 text-purple-800 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl shadow-inner">02</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-purple-900">Simple Past Tense</h2>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-purple-100 mb-10">
+                <p class="text-lg text-gray-700 mb-8 border-l-4 border-purple-500 pl-4 bg-purple-50 py-3 rounded-r-lg">
+                    <strong>Simple Past Tense</strong> adalah nyawa dari Recount Text. Tense ini digunakan untuk menyatakan aktivitas yang <strong>sudah dimulai dan selesai di masa lalu</strong>.
+                </p>
+
+                <h3 class="font-bold text-xl text-purple-800 mb-4 flex items-center gap-2"><i data-lucide="clock"></i> Keterangan Waktu (Time Signals)</h3>
+                <div class="flex flex-wrap gap-3 mb-10">
+                    <span class="bg-white border border-purple-200 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Yesterday (Kemarin)</span>
+                    <span class="bg-white border border-purple-200 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Last night (Tadi malam)</span>
+                    <span class="bg-white border border-purple-200 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Two days ago (2 hari lalu)</span>
+                    <span class="bg-white border border-purple-200 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Last week (Minggu lalu)</span>
+                    <span class="bg-white border border-purple-200 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold shadow-sm">In 2000 (Tahun 2000)</span>
+                </div>
+
+                <h3 class="font-bold text-xl text-purple-800 mb-4 flex items-center gap-2"><i data-lucide="settings-2"></i> Rumus Kalimat (Structure)</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Positive -->
+                    <div class="bg-green-50 border-2 border-green-100 rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 bg-green-200 text-green-700 w-16 h-16 rounded-full flex items-center justify-center font-black text-3xl opacity-50">+</div>
+                        <h4 class="font-bold text-green-900 mb-4 text-lg relative z-10">Kalimat Positif</h4>
+                        <div class="bg-white p-4 rounded-xl font-mono text-center mb-4 shadow-sm text-green-700 font-bold border border-green-200 text-lg">
+                            S + <span class="text-green-500 underline decoration-2 underline-offset-4">V2</span> + O
+                        </div>
+                        <p class="text-sm text-gray-700 text-center">"She <strong>visited</strong> her grandma."</p>
+                    </div>
+
+                    <!-- Negative -->
+                    <div class="bg-red-50 border-2 border-red-100 rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 bg-red-200 text-red-700 w-16 h-16 rounded-full flex items-center justify-center font-black text-4xl opacity-50">-</div>
+                        <h4 class="font-bold text-red-900 mb-4 text-lg relative z-10">Kalimat Negatif</h4>
+                        <div class="bg-white p-4 rounded-xl font-mono text-center mb-4 shadow-sm text-red-700 font-bold border border-red-200">
+                            S + did not + <span class="text-red-500 underline decoration-2 underline-offset-4">V1</span> + O
+                        </div>
+                        <p class="text-sm text-gray-700 text-center">"She <strong>did not visit</strong> her grandma."</p>
+                        <div class="mt-3 text-xs bg-red-100 text-red-800 p-2 rounded text-center font-semibold">*Verb kembali ke V1</div>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="bg-blue-50 border-2 border-blue-100 rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 bg-blue-200 text-blue-700 w-16 h-16 rounded-full flex items-center justify-center font-black text-3xl opacity-50">?</div>
+                        <h4 class="font-bold text-blue-900 mb-4 text-lg relative z-10">Tanya (Interogatif)</h4>
+                        <div class="bg-white p-4 rounded-xl font-mono text-center mb-4 shadow-sm text-blue-700 font-bold border border-blue-200">
+                            Did + S + <span class="text-blue-500 underline decoration-2 underline-offset-4">V1</span> + O ?
+                        </div>
+                        <p class="text-sm text-gray-700 text-center">"<strong>Did</strong> she <strong>visit</strong> her grandma?"</p>
+                        <div class="mt-3 text-xs bg-blue-100 text-blue-800 p-2 rounded text-center font-semibold">*Verb tetap V1</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vocabulary Tables (Expanded) -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Regular -->
+                <div class="bg-white rounded-3xl shadow-sm border border-purple-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-500 text-white py-5 px-6">
+                        <h4 class="font-bold text-xl mb-1 flex items-center gap-2"><i data-lucide="check-square"></i> Regular Verbs</h4>
+                        <p class="text-sm text-purple-100">Beraturan (Hanya ditambah -ed / -d)</p>
+                    </div>
+                    <div class="overflow-x-auto table-scroll flex-grow">
+                        <table class="w-full text-left whitespace-nowrap">
+                            <thead class="bg-purple-50 text-purple-900 sticky top-0">
+                                <tr>
+                                    <th class="py-4 px-6 font-semibold">Verb 1</th>
+                                    <th class="py-4 px-6 font-semibold">Verb 2 (Past)</th>
+                                    <th class="py-4 px-6 font-semibold">Arti</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-gray-700">
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">play</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">played</td><td class="py-3 px-6 text-sm">bermain</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">study</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">studied</td><td class="py-3 px-6 text-sm">belajar</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">visit</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">visited</td><td class="py-3 px-6 text-sm">mengunjungi</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">watch</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">watched</td><td class="py-3 px-6 text-sm">menonton</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">cook</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">cooked</td><td class="py-3 px-6 text-sm">memasak</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">walk</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">walked</td><td class="py-3 px-6 text-sm">berjalan</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">work</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">worked</td><td class="py-3 px-6 text-sm">bekerja</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">wash</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">washed</td><td class="py-3 px-6 text-sm">mencuci</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">clean</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">cleaned</td><td class="py-3 px-6 text-sm">membersihkan</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">listen</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">listened</td><td class="py-3 px-6 text-sm">mendengarkan</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">help</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">helped</td><td class="py-3 px-6 text-sm">membantu</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">ask</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">asked</td><td class="py-3 px-6 text-sm">bertanya</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">answer</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">answered</td><td class="py-3 px-6 text-sm">menjawab</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">open</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">opened</td><td class="py-3 px-6 text-sm">membuka</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="py-3 px-6 font-mono text-sm">close</td><td class="py-3 px-6 font-mono text-sm font-bold text-purple-600">closed</td><td class="py-3 px-6 text-sm">menutup</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Irregular -->
+                <div class="bg-white rounded-3xl shadow-sm border border-indigo-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-indigo-600 to-indigo-500 text-white py-5 px-6">
+                        <h4 class="font-bold text-xl mb-1 flex items-center gap-2"><i data-lucide="shuffle"></i> Irregular Verbs</h4>
+                        <p class="text-sm text-indigo-100">Tak Beraturan (Bentuk katanya berubah)</p>
+                    </div>
+                    <div class="overflow-x-auto table-scroll flex-grow">
+                        <table class="w-full text-left whitespace-nowrap">
+                            <thead class="bg-indigo-50 text-indigo-900 sticky top-0">
+                                <tr>
+                                    <th class="py-4 px-6 font-semibold">Verb 1</th>
+                                    <th class="py-4 px-6 font-semibold">Verb 2 (Past)</th>
+                                    <th class="py-4 px-6 font-semibold">Arti</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-gray-700">
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">go</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">went</td><td class="py-3 px-6 text-sm">pergi</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">eat</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">ate</td><td class="py-3 px-6 text-sm">makan</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">have/has</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">had</td><td class="py-3 px-6 text-sm">memiliki</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">see</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">saw</td><td class="py-3 px-6 text-sm">melihat</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">write</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">wrote</td><td class="py-3 px-6 text-sm">menulis</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">read</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">read</td><td class="py-3 px-6 text-sm">membaca</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">speak</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">spoke</td><td class="py-3 px-6 text-sm">berbicara</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">take</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">took</td><td class="py-3 px-6 text-sm">mengambil</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">make</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">made</td><td class="py-3 px-6 text-sm">membuat</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">buy</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">bought</td><td class="py-3 px-6 text-sm">membeli</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">bring</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">brought</td><td class="py-3 px-6 text-sm">membawa</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">drink</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">drank</td><td class="py-3 px-6 text-sm">minum</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">give</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">gave</td><td class="py-3 px-6 text-sm">memberi</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">know</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">knew</td><td class="py-3 px-6 text-sm">mengetahui</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="py-3 px-6 font-mono text-sm">find</td><td class="py-3 px-6 font-mono text-sm font-bold text-indigo-600">found</td><td class="py-3 px-6 text-sm">menemukan</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- BAB 3: LATIHAN SOAL -->
+        <section id="bab3" class="scroll-mt-32 bg-white rounded-3xl p-6 md:p-12 shadow-xl border border-purple-200 relative overflow-hidden">
+            <!-- decorative background -->
+            <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60 -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+            <div class="text-center mb-12 relative z-10">
+                <span class="bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full font-bold text-sm tracking-wide mb-4 inline-block">UJIAN SIMULASI</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-purple-900 mb-4">Quiz Time!</h2>
+                <p class="text-gray-600 max-w-lg mx-auto">Pilih jawaban yang menurutmu paling tepat. Setelah selesai, klik tombol di bawah untuk melihat nilai dan pembahasannya.</p>
+            </div>
+
+            <form id="quizForm" class="space-y-8 relative z-10 max-w-3xl mx-auto">
+                
+                <!-- Soal 1 -->
+                <div class="p-6 rounded-2xl border-2 border-gray-100 bg-gray-50/50 hover:border-purple-200 transition-colors quiz-item" id="q1-container">
+                    <p class="font-bold text-lg mb-4 text-gray-800">1. We ________ to the beach last weekend.</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q1" value="a" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">a) go</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q1" value="b" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">b) went</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q1" value="c" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">c) gone</span>
+                        </label>
+                    </div>
+                    <!-- Pembahasan -->
+                    <div class="hidden mt-5 p-5 rounded-xl bg-green-50 border border-green-200 pembahasan" id="p1">
+                        <p class="font-bold text-green-800 mb-2 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5"></i> Jawaban: B (went)</p>
+                        <p class="text-sm text-green-900 leading-relaxed"><strong>Pembahasan:</strong> Terdapat keterangan waktu "last weekend" yang menandakan Simple Past Tense. Karena ini kalimat positif, kita harus menggunakan Verb 2 dari "go", yaitu "went".</p>
+                    </div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="p-6 rounded-2xl border-2 border-gray-100 bg-gray-50/50 hover:border-purple-200 transition-colors quiz-item" id="q2-container">
+                    <p class="font-bold text-lg mb-4 text-gray-800">2. She ________ (not/play) tennis yesterday.</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q2" value="a" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">a) did not played</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q2" value="b" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">b) do not play</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q2" value="c" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">c) did not play</span>
+                        </label>
+                    </div>
+                    <div class="hidden mt-5 p-5 rounded-xl bg-green-50 border border-green-200 pembahasan" id="p2">
+                        <p class="font-bold text-green-800 mb-2 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5"></i> Jawaban: C (did not play)</p>
+                        <p class="text-sm text-green-900 leading-relaxed"><strong>Pembahasan:</strong> Rumus kalimat negatif Simple Past adalah S + did not + Verb 1. Jadi, "played" (V2) harus kembali ke bentuk dasarnya yaitu "play" (V1).</p>
+                    </div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="p-6 rounded-2xl border-2 border-gray-100 bg-gray-50/50 hover:border-purple-200 transition-colors quiz-item" id="q3-container">
+                    <p class="font-bold text-lg mb-4 text-gray-800">3. ________ you ________ the film last night?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q3" value="a" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">a) Did / see</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q3" value="b" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">b) Did / saw</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q3" value="c" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">c) Do / see</span>
+                        </label>
+                    </div>
+                    <div class="hidden mt-5 p-5 rounded-xl bg-green-50 border border-green-200 pembahasan" id="p3">
+                        <p class="font-bold text-green-800 mb-2 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5"></i> Jawaban: A (Did / see)</p>
+                        <p class="text-sm text-green-900 leading-relaxed"><strong>Pembahasan:</strong> Untuk membuat kalimat tanya Simple Past, gunakan format: Did + S + Verb 1. Karena sudah pakai 'Did' di depan, kata kerjanya wajib kembali ke V1 ('see').</p>
+                    </div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="p-6 rounded-2xl border-2 border-gray-100 bg-gray-50/50 hover:border-purple-200 transition-colors quiz-item" id="q4-container">
+                    <p class="font-bold text-lg mb-4 text-gray-800">4. What is the purpose of Recount Text?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q4" value="a" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">a) To explain how to make something</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q4" value="b" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">b) To retell events that happened in the past</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q4" value="c" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">c) To describe a particular place</span>
+                        </label>
+                    </div>
+                    <div class="hidden mt-5 p-5 rounded-xl bg-green-50 border border-green-200 pembahasan" id="p4">
+                        <p class="font-bold text-green-800 mb-2 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5"></i> Jawaban: B</p>
+                        <p class="text-sm text-green-900 leading-relaxed"><strong>Pembahasan:</strong> Tujuan (purpose) utama dari recount text adalah menceritakan kembali (retell) peristiwa atau kejadian yang sudah terjadi di masa lalu untuk menghibur atau memberi informasi.</p>
+                    </div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="p-6 rounded-2xl border-2 border-gray-100 bg-gray-50/50 hover:border-purple-200 transition-colors quiz-item" id="q5-container">
+                    <p class="font-bold text-lg mb-4 text-gray-800">5. A text telling about Indonesia's Independence Day in 1945 is categorized as...</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q5" value="a" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">a) Personal Recount</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q5" value="b" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">b) Descriptive Text</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer hover:bg-purple-50 hover:border-purple-300 bg-white w-full transition">
+                            <input type="radio" name="q5" value="c" class="w-5 h-5 text-purple-600 focus:ring-purple-500"> 
+                            <span class="font-medium text-gray-700">c) Historical Recount</span>
+                        </label>
+                    </div>
+                    <div class="hidden mt-5 p-5 rounded-xl bg-green-50 border border-green-200 pembahasan" id="p5">
+                        <p class="font-bold text-green-800 mb-2 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5"></i> Jawaban: C (Historical Recount)</p>
+                        <p class="text-sm text-green-900 leading-relaxed"><strong>Pembahasan:</strong> Karena teks tersebut menceritakan peristiwa sejarah penting berskala nasional (Hari Kemerdekaan Indonesia), maka teks ini dikategorikan sebagai *Historical Recount*.</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Submit & Hasil -->
+                <div class="text-center pt-8 border-t border-gray-200">
+                    <button type="button" onclick="checkAnswers()" class="bg-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-purple-700 shadow-xl shadow-purple-200 transition-all transform hover:-translate-y-1 inline-flex items-center gap-3 w-full md:w-auto justify-center">
+                        <i data-lucide="clipboard-check"></i> Cek Nilai & Pembahasan
+                    </button>
+                    
+                    <div id="result-box" class="hidden mt-10 p-8 bg-purple-50 rounded-3xl border-2 border-purple-200 relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 text-purple-100 opacity-50"><i data-lucide="award" class="w-48 h-48"></i></div>
+                        <h3 class="text-2xl font-bold text-purple-900 mb-2 relative z-10">Skor Akhir Kamu:</h3>
+                        <div class="text-6xl font-black text-purple-600 mb-4 relative z-10" id="score">0</div>
+                        <p id="feedback" class="text-gray-700 font-medium text-lg relative z-10 mb-6"></p>
+                        <button type="button" onclick="resetQuiz()" class="relative z-10 bg-white border-2 border-purple-200 text-purple-700 px-6 py-2 rounded-full font-semibold hover:bg-purple-100 transition">
+                            Coba Ulang Kuis
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-purple-950 text-purple-200 py-12 mt-20 border-t-4 border-purple-600">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <div class="flex justify-center mb-6">
+                <i data-lucide="book-open" class="w-10 h-10 text-purple-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Semangat Ujian STS!</h3>
+            <p class="mb-8 text-purple-300">"Practice makes perfect. Jangan lupa hafalkan kosakata irregular verb-nya ya."</p>
+            <div class="h-px w-full bg-purple-800 mb-8 max-w-md mx-auto"></div>
+            <p class="text-sm text-purple-500">© 2026 Buku Pintar Bahasa Inggris. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Quiz Button -->
+    <a href="quiz.html" class="fixed bottom-6 right-6 z-50 bg-pink-500 text-white p-4 rounded-full shadow-2xl hover:bg-pink-600 transition-all duration-300 flex items-center gap-3 group hover:pr-6 animate-bounce hover:animate-none">
+        <i data-lucide="pencil" class="w-6 h-6"></i>
+        <span class="font-bold hidden group-hover:inline overflow-hidden whitespace-nowrap transition-all duration-300">Mulai Kuis!</span>
+    </a>
+
+    <!-- Script Logic -->
+    <script>
+        // Inisialisasi icon
+        lucide.createIcons();
+
+        // Toggle Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hide mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Kunci Jawaban
+        const correctAnswers = {
+            q1: 'b',
+            q2: 'c',
+            q3: 'a',
+            q4: 'b',
+            q5: 'c'
+        };
+
+        function checkAnswers() {
+            let score = 0;
+            const form = document.getElementById('quizForm');
+            
+            // Loop setiap soal
+            for (let i = 1; i <= 5; i++) {
+                const questionName = 'q' + i;
+                const container = document.getElementById(questionName + '-container');
+                const pembahasan = document.getElementById('p' + i);
+                
+                // Ambil jawaban yang dipilih
+                const selectedOption = form.querySelector(`input[name="${questionName}"]:checked`);
+                
+                // Tampilkan pembahasan
+                pembahasan.classList.remove('hidden');
+
+                // Hilangkan class sebelumnya
+                container.classList.remove('correct-answer', 'wrong-answer');
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score += 20; // 5 soal x 20 = 100
+                        container.classList.add('correct-answer');
+                    } else {
+                        container.classList.add('wrong-answer');
+                    }
+                } else {
+                    container.classList.add('wrong-answer'); // Kosong = salah
+                }
+            }
+
+            // Tampilkan Skor di result box
+            document.getElementById('score').innerText = score;
+            const resultBox = document.getElementById('result-box');
+            const feedback = document.getElementById('feedback');
+            
+            if (score === 100) {
+                feedback.innerText = "Wow! Sempurna! Kamu sudah sangat siap untuk STS!";
+            } else if (score >= 60) {
+                feedback.innerText = "Bagus! Cek pembahasannya untuk menambal materi yang belum paham.";
+            } else {
+                feedback.innerText = "Tetap semangat! Coba baca lagi tabel rumusnya dan ulangi kuisnya.";
+            }
+            
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            const form = document.getElementById('quizForm');
+            form.reset();
+            
+            document.getElementById('result-box').classList.add('hidden');
+            
+            for (let i = 1; i <= 5; i++) {
+                const container = document.getElementById('q' + i + '-container');
+                const pembahasan = document.getElementById('p' + i);
+                
+                container.classList.remove('correct-answer', 'wrong-answer');
+                pembahasan.classList.add('hidden');
+            }
+            
+            document.getElementById('bab3').scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+    </script>
+</body>
+</html>
